@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -X POST -H 'Content-Type: application/json' -d '{\"code\":\"US.NVDA\",\"range_label\":\"1D\",\"step\":1,\"top_n\":3}' http://127.0.0.1:18080/api/recommend/params)",
+      "Bash(.venv/Scripts/python.exe -c ' *)",
+      "Bash(rm /tmp_resp.json)"
+    ]
+  }
+}

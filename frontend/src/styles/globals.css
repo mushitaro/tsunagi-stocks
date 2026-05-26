@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { min-height: 100dvh; }
+  body {
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-feature-settings: "ss01" 1, "ss02" 1, "cv01" 1;
+    -webkit-font-smoothing: antialiased;
+    background: #08111e;
+    color: #e2e8f0;
+  }
+  .num, .font-mono { font-variant-numeric: tabular-nums; }
+  /* Subtle terminal-grid background atmosphere (frontend-design) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 50% -20%, rgba(94, 234, 212, 0.06), transparent 60%),
+      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 100% 100%, 36px 36px, 36px 36px;
+    z-index: -1;
+  }
+  /* baseline-ui: respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-card/70 backdrop-blur-sm border border-bg-line/80 rounded-xl shadow-lg;
+  }
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-medium rounded;
+  }
+}
